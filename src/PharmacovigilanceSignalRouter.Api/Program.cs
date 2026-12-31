@@ -61,6 +61,7 @@ public static class SiteBuilder
         var pages = new Dictionary<string, string>
         {
             ["index.html"] = RenderService.Overview(),
+            ["404.html"] = RenderService.NotFound(),
             [Path.Combine("signal-lane", "index.html")] = RenderService.SignalLane(),
             [Path.Combine("case-routing", "index.html")] = RenderService.CaseRouting(),
             [Path.Combine("safety-posture", "index.html")] = RenderService.SafetyPosture(),

@@ -145,7 +145,7 @@ public static class RenderService
           <div class="sh"><h2>Routes and API</h2><div class="note">what's public</div></div>
           <div class="stack">
             <div class="src"><div class="src-name">routes</div><div class="src-tit">Public proof surface</div><p><code>/</code>, <code>/signal-lane</code>, <code>/case-routing</code>, <code>/safety-posture</code>, <code>/verification</code>, <code>/docs</code></p></div>
-            <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p><code>/api/dashboard/summary</code>, <code>/api/signal-lane</code>, <code>/api/case-routing</code>, <code>/api/safety-posture</code>, <code>/api/verification</code>, <code>/api/sample</code></p></div>
+            <div class="src"><div class="src-name">api</div><div class="src-tit">Static JSON</div><p><a href="/api/dashboard/summary.json"><code>/api/dashboard/summary.json</code></a>, <a href="/api/signal-lane.json"><code>/api/signal-lane.json</code></a>, <a href="/api/case-routing.json"><code>/api/case-routing.json</code></a>, <a href="/api/safety-posture.json"><code>/api/safety-posture.json</code></a>, <a href="/api/verification.json"><code>/api/verification.json</code></a>, <a href="/api/sample.json"><code>/api/sample.json</code></a>. The local server serves the same paths without the .json suffix.</p></div>
           </div>
         </section>
         <section class="section">
@@ -153,6 +153,17 @@ public static class RenderService
           <div class="stack solo">
             <div class="src"><div class="src-name">pattern extension</div><div class="src-tit">Not a pharmacovigilance-background claim</div><p>This repo exists to show that Kinetic Gain's control-plane pattern extends cleanly into biotech and diagnostics safety operations. The primitive isn't generic "drug safety monitoring," it's incomplete case intake packets that still need seriousness rationale, MedDRA coding drift that can distort signal quality, overdue follow-up that weakens escalation, and aggregate reporting a committee can actually trust. Full origin note in the repo's <code>docs/ORIGIN.md</code>.</p></div>
           </div>
+        </section>
+        """
+    );
+
+    public static string NotFound() => Layout(
+        "Page not found",
+        "404",
+        """
+        <section class="section">
+          <div class="sh"><h2>Page not found</h2></div>
+          <p>This address does not exist on this site. <a href="/">Back to the overview</a></p>
         </section>
         """
     );
@@ -231,8 +242,9 @@ public static class RenderService
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <title>{{{title}}}</title>
+          <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a0f'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23e9f3ff'%3EKG%3C/text%3E%3C/svg%3E" />
           <meta name="description" content="Sample pharmacovigilance safety-signal routing surface from Kinetic Gain: case intake, seriousness review, MedDRA coding and signal committee readiness, on synthetic data." />
-          <link rel="canonical" href="https://safety.kineticgain.com{{{(active == "/" ? "/" : active + "/")}}}" />
+          {{{(active == "404" ? "<meta name=\"robots\" content=\"noindex\" />" : $"<link rel=\"canonical\" href=\"https://safety.kineticgain.com{(active == "/" ? "/" : active + "/")}\" />")}}}
           <style>
             :root{--bg:#070a0f;--panel:#0b1220;--line:rgba(120,255,170,.18);--line2:rgba(120,255,170,.10);--text:#e9f3ff;--muted:rgba(233,243,255,.72);--muted2:rgba(233,243,255,.55);--bert:#37ff8b;--bert2:#19c7ff;--warn:#ffcc66;--bad:#ff5c7a;--shadow:0 18px 60px rgba(0,0,0,.55);--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--sans:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
             *{box-sizing:border-box} body{margin:0;font-family:var(--sans);color:var(--text);background:radial-gradient(1200px 600px at 20% -10%, rgba(55,255,139,.18), transparent 60%),radial-gradient(900px 520px at 90% 0%, rgba(25,199,255,.16), transparent 55%),linear-gradient(180deg,#05070c 0%,#070a0f 35%,#05070c 100%)}
@@ -248,7 +260,7 @@ public static class RenderService
             .ttbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.ttbl th,.ttbl td{padding:13px 14px;text-align:left;font-size:13.5px;vertical-align:top}.ttbl thead th{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);border-bottom:1px solid var(--line);background:rgba(11,18,32,.5)}.ttbl td,.ttbl td *{color:var(--muted)}.ttbl b{color:var(--text)}
             .board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media (max-width:1000px){.board{grid-template-columns:1fr}} .pcard{border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}.ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.pnum{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--bert)}.ppri{font-size:10px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--bert);letter-spacing:.14em;background:rgba(55,255,139,.06)}.pcard h3{margin:6px 0 8px;font-size:19px}.check{list-style:none;padding:0;margin:0 0 14px}.check li{display:grid;grid-template-columns:18px 1fr;gap:10px;padding:6px 0;font-size:13.5px;color:var(--muted)}.check li:before{content:"";width:14px;height:14px;border:1px solid var(--line);border-radius:3px;background:rgba(6,10,18,.4);margin-top:3px}
             .st{font-size:10px;padding:4px 9px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;display:inline-block}.st.green{color:var(--bert)}.st.yellow{color:var(--warn)}.st.red{color:var(--bad)}.st.info{color:var(--bert2)}
-            .footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--muted2);letter-spacing:.08em}.footer a{color:var(--bert2);text-decoration:none} code{font-size:12px;color:var(--bert2);background:rgba(25,199,255,.08);padding:1px 6px;border-radius:5px;border:1px solid rgba(25,199,255,.18)}
+            .footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--muted2);letter-spacing:.08em}.footer a{color:var(--bert2);text-decoration:none} p a{color:var(--bert2)} code{font-size:12px;color:var(--bert2);background:rgba(25,199,255,.08);padding:1px 6px;border-radius:5px;border:1px solid rgba(25,199,255,.18)}
             @media (max-width:760px){.ttbl{display:block;overflow-x:auto}}
           </style>
         </head>
@@ -258,6 +270,7 @@ public static class RenderService
               <div class="left">Kinetic Gain · Pharmacovigilance Signal Router</div>
               <div>synthetic safety signals · no patient-identifiable or sponsor-confidential data</div>
             </div>
+            <main>
             <div class="{{{herorowClass}}}">
               <section class="hero">
                 <div class="chiprow">
@@ -271,6 +284,7 @@ public static class RenderService
               {{{asideHtml}}}
             </div>
             {{{body}}}
+            </main>
             <div class="footer">
               <div>pharmacovigilance-signal-router · synthetic sample data only</div>
               <div><a href="https://github.com/mizcausevic-dev/pharmacovigilance-signal-router">Source on GitHub</a> · <a href="https://kineticgain.com/contact/">Contact Kinetic Gain</a> · <a href="https://www.linkedin.com/in/mirzacausevic/">LinkedIn</a> · <a href="https://kineticgain.com/">Kinetic Gain</a></div>
