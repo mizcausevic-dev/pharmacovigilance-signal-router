@@ -73,7 +73,11 @@ public static class SiteBuilder
         {
             var target = Path.Combine(siteDir, relative);
             Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-            await File.WriteAllTextAsync(target, html);
+            var key = relative.Replace('\\', '/');
+            var output = Descriptions.TryGetValue(key, out var text)
+                ? System.Text.RegularExpressions.Regex.Replace(html, "((?:name=\"description\"|property=\"og:description\"|name=\"twitter:description\") content=\")[^\"]*\"", m => m.Groups[1].Value + text + "\"")
+                : html;
+            await File.WriteAllTextAsync(target, output);
         }
 
         var apiDir = Path.Combine(siteDir, "api");
@@ -107,6 +111,15 @@ public static class SiteBuilder
 """);
         await File.WriteAllTextAsync(Path.Combine(siteDir, "CNAME"), domain + Environment.NewLine);
     }
+
+    private static readonly Dictionary<string, string> Descriptions = new()
+    {
+        ["signal-lane/index.html"] = "Synthetic safety-signal lanes with owner, seriousness review and next action.",
+        ["case-routing/index.html"] = "Synthetic case-routing gaps: intake, seriousness assessment, coding and follow-up.",
+        ["safety-posture/index.html"] = "Synthetic safety-posture packets with readiness, blockers and review windows.",
+        ["verification/index.html"] = "What this synthetic pharmacovigilance demonstration does and does not claim.",
+        ["docs/index.html"] = "Routes, JSON payloads and local commands for the signal router sample.",
+    };
 
     private static string FindRepoRoot()
     {

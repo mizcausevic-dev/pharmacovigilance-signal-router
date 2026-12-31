@@ -137,7 +137,7 @@ public static class RenderService
           <div class="sh"><h2>Proof you can run</h2><div class="note">checkable claim, exact command</div></div>
           <div class="stack">
             <div class="src"><div class="src-name">tests pass</div><div class="src-tit"><code>dotnet test</code></div><p>Runs the full xUnit suite against the analysis and render services.</p></div>
-            <div class="src"><div class="src-name">same data, no server</div><div class="src-tit"><code>dotnet run --project src/PharmacovigilanceSignalRouter.Api -- --demo</code></div><p>Prints the identical safety-posture payload the public site renders, straight to the console.</p></div>
+            <div class="src"><div class="src-name">same data, no server</div><div class="src-tit"><code>dotnet run --project src/PharmacovigilanceSignalRouter.Api -- --demo</code></div><p>Prints the summary and signal-lane rows of the same synthetic data as JSON, straight to the console.</p></div>
             <div class="src"><div class="src-name">rebuild the static site</div><div class="src-tit"><code>dotnet run --project src/PharmacovigilanceSignalRouter.Api -- --prerender</code></div><p>Regenerates every route in <code>site/</code> from the same source this page is built from.</p></div>
           </div>
         </section>
