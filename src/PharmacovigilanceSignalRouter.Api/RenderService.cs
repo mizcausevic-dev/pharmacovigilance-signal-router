@@ -25,20 +25,18 @@ public static class RenderService
           <div class="sh"><h2>Why this lane matters</h2><div class="note">biotech / diagnostics / csharp</div></div>
           <div class="stack">
             <div class="src"><div class="src-name">safety confidence</div><div class="src-tit">Stop weak signal packets from slipping into committee review</div><p>Safety teams need one board where intake completeness, medical seriousness review, MedDRA coding, follow-up closure, aggregate reporting evidence, and named signal actions stay readable together.</p></div>
-            <div class="src"><div class="src-name">founder edge</div><div class="src-tit">Enterprise routing and evidence posture, applied to drug-safety work</div><p>This follows the Kinetic Gain pattern: routing, evidence, approvals, and operator-safe remediation posture for review-critical safety workflows.</p></div>
-            <div class="src"><div class="src-name">monetization path</div><div class="src-tit">Hosted preview planned · Embedded by engagement</div><p>The free surface proves the operator model; the commercial path is an embedded safety-signal router for regulated pharmacovigilance teams.</p></div>
           </div>
         </section>
         """
     );
 
     public static string SignalLane() => Layout(
-        "Pharmacovigilance Signal Router — Signal Lane",
+        "Pharmacovigilance Signal Router: Signal Lane",
         "/signal-lane",
         $$"""
         <section class="section">
           <div class="sh"><h2>Signal Lane</h2><div class="note">owner · focus · next action</div></div>
-          <table class="ttbl">
+          <table class="ttbl" tabindex="0">
             <thead><tr><th>Lane</th><th>Owner</th><th>Status</th><th>Focus</th><th>Next action</th></tr></thead>
             <tbody>
               {{string.Join("", SampleData.SignalLane.Select(lane => $$"""
@@ -57,12 +55,12 @@ public static class RenderService
     );
 
     public static string CaseRouting() => Layout(
-        "Pharmacovigilance Signal Router — Case Routing",
+        "Pharmacovigilance Signal Router: Case Routing",
         "/case-routing",
         $$"""
         <section class="section">
           <div class="sh"><h2>Case Routing</h2><div class="note">severity · owner · subject</div></div>
-          <table class="ttbl">
+          <table class="ttbl" tabindex="0">
             <thead><tr><th>Risk</th><th>Owner</th><th>Subject</th><th>Observed state</th></tr></thead>
             <tbody>
               {{string.Join("", SampleData.Payload.Gaps.Select(gap => $$"""
@@ -80,7 +78,7 @@ public static class RenderService
     );
 
     public static string SafetyPosture() => Layout(
-        "Pharmacovigilance Signal Router — Safety Posture",
+        "Pharmacovigilance Signal Router: Safety Posture",
         "/safety-posture",
         $$"""
         <section class="section">
@@ -108,7 +106,7 @@ public static class RenderService
     );
 
     public static string Verification() => Layout(
-        "Pharmacovigilance Signal Router — Verification",
+        "Pharmacovigilance Signal Router: Verification",
         "/verification",
         $$"""
         <section class="section">
@@ -126,17 +124,13 @@ public static class RenderService
                 "This is a biotech / diagnostics operator surface, not a compliance-overclaim page.",
                 "No claim of GVP, FDA, EMA, or pharmacovigilance compliance is made anywhere on this site."
             )}}
-            {{VerificationCard(
-                "Hosted preview is planned; embedded module delivery is available by engagement.",
-                "The commercial path is stated once, on the Overview page, not repeated as a call to action on every route."
-            )}}
           </div>
         </section>
         """
     );
 
     public static string Docs() => Layout(
-        "Pharmacovigilance Signal Router — Docs",
+        "Pharmacovigilance Signal Router: Docs",
         "/docs",
         $$"""
         <section class="section">
@@ -151,7 +145,7 @@ public static class RenderService
           <div class="sh"><h2>Routes and API</h2><div class="note">what's public</div></div>
           <div class="stack">
             <div class="src"><div class="src-name">routes</div><div class="src-tit">Public proof surface</div><p><code>/</code>, <code>/signal-lane</code>, <code>/case-routing</code>, <code>/safety-posture</code>, <code>/verification</code>, <code>/docs</code></p></div>
-            <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p><code>/api/dashboard/summary</code>, <code>/api/signal-lane</code>, <code>/api/case-routing</code>, <code>/api/safety-posture</code>, <code>/api/verification</code>, <code>/api/sample</code></p></div>
+            <div class="src"><div class="src-name">api</div><div class="src-tit">Static JSON</div><p><a href="/api/dashboard/summary.json"><code>/api/dashboard/summary.json</code></a>, <a href="/api/signal-lane.json"><code>/api/signal-lane.json</code></a>, <a href="/api/case-routing.json"><code>/api/case-routing.json</code></a>, <a href="/api/safety-posture.json"><code>/api/safety-posture.json</code></a>, <a href="/api/verification.json"><code>/api/verification.json</code></a>, <a href="/api/sample.json"><code>/api/sample.json</code></a>. The local server serves the same paths without the .json suffix.</p></div>
           </div>
         </section>
         <section class="section">
@@ -159,6 +153,17 @@ public static class RenderService
           <div class="stack solo">
             <div class="src"><div class="src-name">pattern extension</div><div class="src-tit">Not a pharmacovigilance-background claim</div><p>This repo exists to show that Kinetic Gain's control-plane pattern extends cleanly into biotech and diagnostics safety operations. The primitive isn't generic "drug safety monitoring," it's incomplete case intake packets that still need seriousness rationale, MedDRA coding drift that can distort signal quality, overdue follow-up that weakens escalation, and aggregate reporting a committee can actually trust. Full origin note in the repo's <code>docs/ORIGIN.md</code>.</p></div>
           </div>
+        </section>
+        """
+    );
+
+    public static string NotFound() => Layout(
+        "Page not found",
+        "404",
+        """
+        <section class="section">
+          <div class="sh"><h2>Page not found</h2></div>
+          <p>This address does not exist on this site. <a href="/">Back to the overview</a></p>
         </section>
         """
     );
@@ -222,7 +227,7 @@ public static class RenderService
         var asideHtml = isHome
             ? """
               <aside class="side">
-                <div class="bluf"><div class="lbl">Commercial front door</div><p><strong>Safety-signal routing, evidence posture, and review-safe board operations for biotech teams.</strong><br />The free surface is buyer-readable proof; the commercial path is an embedded safety-signal router for regulated pharmacovigilance workflows.</p></div>
+                <div class="bluf"><div class="lbl">Overview</div><p><strong>Safety-signal routing, evidence posture, and review-safe board operations for biotech teams.</strong><br />A sample operator surface for regulated pharmacovigilance workflows, running on synthetic data.</p></div>
                 <div class="corr"><div class="lbl">Proof layer</div><p><strong>.NET API + static operator shell.</strong><br />The repo models intake packets, coding drift, follow-up pressure, reporting evidence, and committee readiness without pretending to be a live tenant integration.</p></div>
                 <div class="corr"><div class="lbl">Why it matters</div><p>Drug-safety teams need signal posture in one lane, not scattered across inboxes, spreadsheets, and committee decks.</p></div>
                 <div class="bluf"><div class="lbl">What this is, and isn't</div><p>A pattern-extension proof: it shows the Kinetic Gain control-plane model applied to pharmacovigilance workflows. It is not a claim of GVP, FDA, or EMA compliance, and not an assertion of pharmacovigilance domain background. See <a href="/docs">Docs</a> for the full origin note.</p></div>
@@ -237,6 +242,9 @@ public static class RenderService
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <title>{{{title}}}</title>
+          <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a0f'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23e9f3ff'%3EKG%3C/text%3E%3C/svg%3E" />
+          <meta name="description" content="Sample pharmacovigilance safety-signal routing surface from Kinetic Gain: case intake, seriousness review, MedDRA coding and signal committee readiness, on synthetic data." />
+          {{{(active == "404" ? "<meta name=\"robots\" content=\"noindex\" />" : $"<link rel=\"canonical\" href=\"https://safety.kineticgain.com{(active == "/" ? "/" : active + "/")}\" />")}}}
           <style>
             :root{--bg:#070a0f;--panel:#0b1220;--line:rgba(120,255,170,.18);--line2:rgba(120,255,170,.10);--text:#e9f3ff;--muted:rgba(233,243,255,.72);--muted2:rgba(233,243,255,.55);--bert:#37ff8b;--bert2:#19c7ff;--warn:#ffcc66;--bad:#ff5c7a;--shadow:0 18px 60px rgba(0,0,0,.55);--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--sans:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
             *{box-sizing:border-box} body{margin:0;font-family:var(--sans);color:var(--text);background:radial-gradient(1200px 600px at 20% -10%, rgba(55,255,139,.18), transparent 60%),radial-gradient(900px 520px at 90% 0%, rgba(25,199,255,.16), transparent 55%),linear-gradient(180deg,#05070c 0%,#070a0f 35%,#05070c 100%)}
@@ -252,7 +260,8 @@ public static class RenderService
             .ttbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.ttbl th,.ttbl td{padding:13px 14px;text-align:left;font-size:13.5px;vertical-align:top}.ttbl thead th{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);border-bottom:1px solid var(--line);background:rgba(11,18,32,.5)}.ttbl td,.ttbl td *{color:var(--muted)}.ttbl b{color:var(--text)}
             .board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media (max-width:1000px){.board{grid-template-columns:1fr}} .pcard{border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}.ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.pnum{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--bert)}.ppri{font-size:10px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--bert);letter-spacing:.14em;background:rgba(55,255,139,.06)}.pcard h3{margin:6px 0 8px;font-size:19px}.check{list-style:none;padding:0;margin:0 0 14px}.check li{display:grid;grid-template-columns:18px 1fr;gap:10px;padding:6px 0;font-size:13.5px;color:var(--muted)}.check li:before{content:"";width:14px;height:14px;border:1px solid var(--line);border-radius:3px;background:rgba(6,10,18,.4);margin-top:3px}
             .st{font-size:10px;padding:4px 9px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;display:inline-block}.st.green{color:var(--bert)}.st.yellow{color:var(--warn)}.st.red{color:var(--bad)}.st.info{color:var(--bert2)}
-            .footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--muted2);letter-spacing:.08em}.footer a{color:var(--bert2);text-decoration:none} code{font-size:12px;color:var(--bert2);background:rgba(25,199,255,.08);padding:1px 6px;border-radius:5px;border:1px solid rgba(25,199,255,.18)}
+            .footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--muted2);letter-spacing:.08em}.footer a{color:var(--bert2);text-decoration:none} p a{color:var(--bert2)} code{font-size:12px;color:var(--bert2);background:rgba(25,199,255,.08);padding:1px 6px;border-radius:5px;border:1px solid rgba(25,199,255,.18)}
+            @media (max-width:760px){.ttbl{display:block;overflow-x:auto}}
           </style>
         </head>
         <body>
@@ -261,12 +270,12 @@ public static class RenderService
               <div class="left">Kinetic Gain · Pharmacovigilance Signal Router</div>
               <div>synthetic safety signals · no patient-identifiable or sponsor-confidential data</div>
             </div>
+            <main>
             <div class="{{{herorowClass}}}">
               <section class="hero">
                 <div class="chiprow">
                   <span class="meta-chip">Biotech / diagnostics safety routing proof</span>
-                  <span class="meta-chip">C# · patient-safety and regulatory workflow depth</span>
-                  <span class="meta-chip">Hosted preview planned · Embedded by engagement</span>
+                  <span class="meta-chip">C# · patient-safety and regulatory workflows</span>
                 </div>
                 <h1>Safety signals, routing gaps, and review posture that stay operator-readable.</h1>
                 <p>This control plane turns synthetic pharmacovigilance exports into one review surface: case completeness, seriousness assessment, MedDRA coding, follow-up closure, aggregate reporting evidence, and named signal actions before committee decisions harden around weak packets.</p>
@@ -275,9 +284,10 @@ public static class RenderService
               {{{asideHtml}}}
             </div>
             {{{body}}}
+            </main>
             <div class="footer">
               <div>pharmacovigilance-signal-router · synthetic sample data only</div>
-              <div><a href="https://github.com/mizcausevic-dev/">GitHub</a> · <a href="https://www.linkedin.com/in/mirzacausevic/">LinkedIn</a> · <a href="https://kineticgain.com/">Kinetic Gain</a></div>
+              <div><a href="https://github.com/mizcausevic-dev/pharmacovigilance-signal-router">Source on GitHub</a> · <a href="https://kineticgain.com/contact/">Contact Kinetic Gain</a> · <a href="https://www.linkedin.com/in/mirzacausevic/">LinkedIn</a> · <a href="https://kineticgain.com/">Kinetic Gain</a></div>
               <div>routes: / · /signal-lane · /case-routing · /safety-posture · /verification · /docs</div>
             </div>
           </div>
